@@ -5,6 +5,16 @@ const views = ["auth","dashboard","editor","preview"];
 const editor = $("#editor-form");
 let profile = null;
 let previewReturn = "dashboard";
+const publicUrl = username => "https://yobrabrayanbar.github.io/DevIdentity/?user=" + encodeURIComponent(username);
+async function showCredentials() {
+  const data = await api("/auth/credentials");
+  $("#credential-username").textContent = data.username;
+  $("#credential-email").textContent = data.email;
+  $("#credentials-dialog").showModal();
+}
+function openRequestedCredentials() {
+  if (location.hash === "#credentials") run(showCredentials);
+}
 function show(view) {
   for (const name of views) $("#" + name + "-view").hidden = name !== view;
   window.scrollTo(0,0);
@@ -39,10 +49,10 @@ function dashboard() {
   const checks = [profile.title,profile.biography,profile.location,profile.skills.length];
   $("#completion").textContent = checks.filter(Boolean).length * 25 + "%";
   $("#publication").textContent = profile.published ? "Published" : "Draft";
-  $("#share-url").textContent = profile.published ? location.origin + profile.path : "Publish your profile to activate its shareable URL.";
+  $("#share-url").textContent = profile.published ? publicUrl(profile.username) : "Publish your profile to activate its shareable URL.";
   $("#copy-link").disabled = !profile.published;
   $("#public-link").hidden = !profile.published;
-  if (profile.published) $("#public-link").href = profile.path;
+  if (profile.published) $("#public-link").href = publicUrl(profile.username);
   else $("#public-link").removeAttribute("href");
   $("#publish-profile").textContent = profile.published ? "Unpublish" : "Publish profile";
 }
@@ -127,7 +137,7 @@ for (const mode of ["login","register"]) {
     const form = event.currentTarget;
     run(async ()=>{
       profile = await api("/auth/" + mode,"POST",Object.fromEntries(new FormData(form)));
-      form.reset(); dashboard(); notice(mode === "register" ? "Account created. Complete your profile to publish." : "Signed in.");
+      form.reset(); dashboard(); notice(mode === "register" ? "Account created. Complete your profile to publish." : "Signed in."); openRequestedCredentials();
     },form.querySelector('[type="submit"]'));
   });
 }
@@ -148,7 +158,9 @@ $("#logout").onclick = event=>run(async ()=>{
   await api("/auth/logout","POST"); profile = null; auth("login"); notice("Signed out.");
 },event.currentTarget);
 $("#copy-link").onclick = event=>run(async ()=>{
-  await navigator.clipboard.writeText(location.origin + profile.path); notice("Share link copied.");
+  await navigator.clipboard.writeText(publicUrl(profile.username)); notice("Share link copied.");
 },event.currentTarget);
-try { profile = await api("/auth/me"); dashboard(); }
+$("#credentials").onclick = () => run(showCredentials);
+$("#close-credentials").onclick = () => $("#credentials-dialog").close();
+try { profile = await api("/auth/me"); dashboard(); openRequestedCredentials(); }
 catch (error) { auth("login"); if (error.message && !error.message.includes("expired")) notice(error.message); }
