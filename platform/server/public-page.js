@@ -17,8 +17,18 @@ export function publicPage(p, origin) {
     <script src="/js/theme-init.js"></script><link rel="stylesheet" href="/css/themes.css">
     <link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/responsive.css">
     <link rel="stylesheet" href="/css/accounts.css"><script type="module" src="/js/public.js"></script>
-    </head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/">DevIdentity.</a>
-    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">Theme</button></div></header>
+    </head><body><header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span>DevIdentity<span class="brand-dot">.</span></span></a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Account navigation">
+          <a class="theme-toggle" href="/app" data-theme-link>Login</a>
+          <a class="theme-toggle" href="/app#credentials" data-theme-link>Credentials</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>Theme</button>
+      </div>
+    </div>
+  </header>
     <main class="page"><article class="profile-card"><div class="card-banner" aria-hidden="true"><span class="banner-label">DEVELOPER PROFILE</span></div>
     <div class="card-content"><header class="identity"><div class="avatar">${e(initials)}</div><div>
     <h1>${e(p.fullName)}</h1><p class="role">${e(p.title)}</p><p class="location">${e(p.location)}</p></div></header>
