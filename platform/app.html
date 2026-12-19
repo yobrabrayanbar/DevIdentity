@@ -48,6 +48,7 @@
         <button class="theme-toggle" type="button" id="preview-profile">Preview</button>
         <button class="theme-toggle" type="button" id="publish-profile"></button>
         <button class="theme-toggle" type="button" id="copy-link">Copy link</button>
+        <button class="theme-toggle" type="button" id="credentials">Credentials</button>
         <button class="theme-toggle" type="button" id="logout">Sign out</button>
       </div>
     </section>
@@ -83,6 +84,13 @@
       <div id="preview-card"></div>
       <div class="action-row"><button class="theme-toggle" type="button" id="back-preview">Back</button></div>
     </section>
+    <dialog id="credentials-dialog" class="workspace-card" aria-labelledby="credentials-title">
+      <h2 id="credentials-title">Account credentials</h2>
+      <p>Username <strong id="credential-username"></strong></p>
+      <p>Login email <strong id="credential-email"></strong></p>
+      <p class="intro">Your password is never displayed.</p>
+      <button class="theme-toggle" type="button" id="close-credentials">Close</button>
+    </dialog>
   </main>
 </body>
 </html>
