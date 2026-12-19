@@ -1,0 +1,154 @@
+import { initTheme } from "./theme.js";
+initTheme(document.querySelector(".theme-toggle"));
+const $ = selector => document.querySelector(selector);
+const views = ["auth","dashboard","editor","preview"];
+const editor = $("#editor-form");
+let profile = null;
+let previewReturn = "dashboard";
+function show(view) {
+  for (const name of views) $("#" + name + "-view").hidden = name !== view;
+  window.scrollTo(0,0);
+}
+function notice(message = "") { $("#notice").textContent = message; }
+async function api(path, method = "GET", body) {
+  const options = { method, credentials: "same-origin", headers: {} };
+  if (method !== "GET") {
+    options.headers = { "Content-Type": "application/json", "X-Requested-With": "DevIdentity" };
+    options.body = JSON.stringify(body ?? {});
+  }
+  const response = await fetch("/api" + path, options);
+  const result = await response.json();
+  if (!response.ok) {
+    if (response.status === 401 && profile) { profile = null; auth("login"); }
+    const error = new Error(result.error?.message || "Request failed.");
+    error.fields = result.error?.fields;
+    throw error;
+  }
+  return result.data;
+}
+function auth(mode) {
+  show("auth");
+  $("#login-form").hidden = mode !== "login";
+  $("#register-form").hidden = mode !== "register";
+  document.querySelectorAll("[data-auth]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.auth === mode)));
+}
+function dashboard() {
+  if (!profile) return auth("login");
+  show("dashboard");
+  $("#welcome").textContent = "Welcome, " + profile.fullName;
+  const checks = [profile.title,profile.biography,profile.location,profile.skills.length];
+  $("#completion").textContent = checks.filter(Boolean).length * 25 + "%";
+  $("#publication").textContent = profile.published ? "Published" : "Draft";
+  $("#share-url").textContent = profile.published ? location.origin + profile.path : "Publish your profile to activate its shareable URL.";
+  $("#copy-link").disabled = !profile.published;
+  $("#public-link").hidden = !profile.published;
+  if (profile.published) $("#public-link").href = profile.path;
+  else $("#public-link").removeAttribute("href");
+  $("#publish-profile").textContent = profile.published ? "Unpublish" : "Publish profile";
+}
+function fillEditor() {
+  const fields = ["fullName","username","title","location","biography","interests","technologies","accent","contactEmail"];
+  for (const key of fields) editor.elements[key].value = profile[key] || "";
+  editor.elements.skills.value = profile.skills.join("\n");
+  editor.elements.showEmail.checked = profile.showEmail;
+  for (const platform of ["github","linkedin","website"]) {
+    editor.elements[platform].value = profile.socialLinks.find(l=>l.platform===platform)?.url || "";
+  }
+}
+function readEditor() {
+  const f = new FormData(editor);
+  const p = Object.fromEntries(["fullName","username","title","location","biography","interests","technologies","accent","contactEmail"].map(k=>[k,String(f.get(k)||"").trim()]));
+  p.showEmail = f.has("showEmail");
+  p.skills = String(f.get("skills")).split("\n").map(s=>s.trim()).filter(Boolean);
+  p.socialLinks = ["github","linkedin","website"].filter(k=>String(f.get(k)).trim()).map(platform=>({platform,url:String(f.get(platform)).trim()}));
+  return p;
+}
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function preview(p, from) {
+  previewReturn = from;
+  const card = element("article",undefined,"profile-card");
+  card.dataset.accent = p.accent;
+  const content = element("div",undefined,"card-content");
+  const header = element("header",undefined,"identity");
+  header.append(element("div",p.fullName.split(/\s+/).slice(0,2).map(s=>s[0]||"").join("").toUpperCase(),"avatar"));
+  const detail = element("div");
+  detail.append(element("h1",p.fullName),element("p",p.title,"role"),element("p",p.location,"location"));
+  header.append(detail); content.append(header);
+  for (const [title,values] of [["About",[p.biography]],["Technical skills",p.skills],["Interests",[p.interests]],["Technologies",[p.technologies]]]) {
+    if (!values.some(Boolean)) continue;
+    const section = element("section",undefined,"profile-section");
+    section.append(element("h2",title));
+    if (title === "Technical skills") {
+      const list = element("ul",undefined,"skills");
+      values.forEach(v=>list.append(element("li",v))); section.append(list);
+    } else section.append(element("p",values[0],"intro"));
+    content.append(section);
+  }
+  const contact = element("section",undefined,"profile-section");
+  const row = element("div",undefined,"contact-row");
+  if (p.showEmail && p.contactEmail) {
+    const link = element("a",p.contactEmail,"email-link");
+    link.href = "mailto:" + p.contactEmail;
+    row.append(link);
+  }
+  for (const item of p.socialLinks) {
+    try {
+      const url = new URL(item.url);
+      if (!["https:","http:"].includes(url.protocol) || url.username || url.password) continue;
+      const link = element("a",item.platform,"linkedin-link");
+      link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; row.append(link);
+    } catch { /* Incomplete URLs are omitted from the preview. */ }
+  }
+  if (row.children.length) { contact.append(element("h2","Contact & links"),row); content.append(contact); }
+  card.append(content); $("#preview-card").replaceChildren(card); show("preview");
+}
+async function run(action, button) {
+  notice();
+  if (button) button.disabled = true;
+  try { await action(); }
+  catch (error) {
+    const fields = error.fields?.fieldErrors;
+    const details = fields ? Object.entries(fields).filter(([,v])=>v.length).map(([k,v])=>k + ": " + v.join(" ")).join(" ") : "";
+    notice(error.message + (details ? " " + details : ""));
+  } finally { if (button) button.disabled = false; }
+}
+document.querySelectorAll("[data-auth]").forEach(b=>b.addEventListener("click",()=>{notice(); auth(b.dataset.auth);}));
+document.querySelectorAll("[data-password-toggle]").forEach(b=>b.addEventListener("change",()=>{
+  b.closest("form").querySelectorAll('[name="password"],[name="confirmPassword"]').forEach(i=>i.type=b.checked?"text":"password");
+}));
+for (const mode of ["login","register"]) {
+  $("#" + mode + "-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    const form = event.currentTarget;
+    run(async ()=>{
+      profile = await api("/auth/" + mode,"POST",Object.fromEntries(new FormData(form)));
+      form.reset(); dashboard(); notice(mode === "register" ? "Account created. Complete your profile to publish." : "Signed in.");
+    },form.querySelector('[type="submit"]'));
+  });
+}
+$("#edit-profile").onclick = ()=>{notice(); fillEditor(); show("editor");};
+$("#cancel-edit").onclick = ()=>{notice(); dashboard();};
+editor.addEventListener("submit",event=>{
+  event.preventDefault();
+  run(async ()=>{profile = await api("/profile/me","PUT",readEditor()); dashboard(); notice("Profile saved.");},editor.querySelector('[type="submit"]'));
+});
+$("#preview-profile").onclick = ()=>{notice(); preview(profile,"dashboard");};
+$("#preview-edits").onclick = ()=>{notice(); preview(readEditor(),"editor");};
+$("#back-preview").onclick = ()=>{notice(); previewReturn === "editor" ? show("editor") : dashboard();};
+$("#publish-profile").onclick = event=>run(async ()=>{
+  profile = await api("/profile/me/" + (profile.published?"unpublish":"publish"),"POST");
+  dashboard(); notice(profile.published ? "Profile published." : "Profile unpublished.");
+},event.currentTarget);
+$("#logout").onclick = event=>run(async ()=>{
+  await api("/auth/logout","POST"); profile = null; auth("login"); notice("Signed out.");
+},event.currentTarget);
+$("#copy-link").onclick = event=>run(async ()=>{
+  await navigator.clipboard.writeText(location.origin + profile.path); notice("Share link copied.");
+},event.currentTarget);
+try { profile = await api("/auth/me"); dashboard(); }
+catch (error) { auth("login"); if (error.message && !error.message.includes("expired")) notice(error.message); }
