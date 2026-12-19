@@ -113,7 +113,7 @@ try {
     await evaluate("(() => { const f=document.querySelector('#editor-form'); f.elements.title.value='Engineer'; f.elements.location.value='Nairobi'; f.elements.biography.value='Building software.'; f.elements.skills.value='JavaScript'; document.querySelector('#preview-edits').click(); })()");
     await waitFor("!!document.querySelector('#preview-view:not([hidden])')");
     await evaluate("document.querySelector('#back-preview').click(); document.querySelector('#editor-form').requestSubmit()");
-    await waitFor("!!document.querySelector('#dashboard-view:not([hidden])')");
+    await waitFor("document.querySelector('#notice').textContent === 'Profile saved.'");
     await evaluate("document.querySelector('#publish-profile').click()");
     await waitFor("document.querySelector('#publication').textContent === 'Published'");
     assert.ok((await evaluate("document.querySelector('#share-url').textContent")).endsWith("/DevIdentity/?user=" + name));
