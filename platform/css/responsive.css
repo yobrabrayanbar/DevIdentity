@@ -1,0 +1,17 @@
+@media (min-width: 600px) {
+  .header-inner { padding: 0.85rem 2rem; }
+  .page { padding: 2.5rem 2rem 1rem; }
+  .card-banner { height: 105px; padding: 1.25rem 2.25rem; }
+  .card-content { padding: 2rem 2.25rem; }
+  .identity { flex-direction: row; align-items: center; gap: 1.5rem; }
+  .avatar { width: 104px; height: 104px; border-radius: 25px; font-size: 2.4rem; flex: none; }
+  .profile-section { margin-top: 1.7rem; padding-top: 1.4rem; }
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .skills li { align-items: flex-start; flex-direction: column; padding: 1rem; }
+  .contact-row { justify-content: space-between; }
+}
+@media (min-width: 1024px) {
+  .page { padding-top: clamp(3rem, 6vh, 5rem); }
+  .card-content { padding: 2.25rem 3rem; }
+  .card-banner { padding-inline: 3rem; }
+}
