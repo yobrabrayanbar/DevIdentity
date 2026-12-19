@@ -48,7 +48,10 @@ const errors = [];
 let socket;
 async function connect() {
   let endpoint;
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 600; i++) {
+    const advertised = browserError.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+    if (advertised) { endpoint = advertised[1]; break; }
+    if (browser.exitCode !== null) break;
     try {
       const [port, path] = (await readFile(join(directory, "DevToolsActivePort"), "utf8")).trim().split("\n");
       endpoint = "ws://127.0.0.1:" + port + path;
@@ -100,7 +103,8 @@ try {
         if (await evaluate(expression)) return;
         await new Promise(done=>setTimeout(done,100));
       }
-      throw new Error("Timed out waiting for " + expression);
+      const state = await evaluate("({notice:document.querySelector('#notice')?.textContent, editorHidden:document.querySelector('#editor-view')?.hidden, invalid:[...document.querySelectorAll('#editor-form :invalid')].map(e=>({name:e.name,message:e.validationMessage})), publication:document.querySelector('#publication')?.textContent})");
+      throw new Error("Timed out waiting for " + expression + " " + JSON.stringify(state));
     }
     await send("Page.navigate",{url:url + "/app"});
     await waitFor("!!document.querySelector('#auth-view:not([hidden])')");
