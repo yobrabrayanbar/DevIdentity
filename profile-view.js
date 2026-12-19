@@ -30,7 +30,10 @@
     const content = make("div", undefined, "card-content");
     const header = make("header", undefined, "identity");
     header.append(make("div", p.fullName.trim().split(/\s+/).slice(0, 2).map(s => s[0]).join("").toUpperCase(), "avatar"));
-    const details = make("div");
+    const status = make("div", undefined, "availability");
+    status.append(make("span", undefined, "status-dot"), document.createTextNode("Published profile"));
+    header.append(status);
+    const details = make("div", undefined, "identity-details");
     details.append(make("h1", p.fullName, "name"), make("p", p.title, "role"), make("p", p.location, "location"));
     header.append(details); content.append(header);
     const section = title => {
