@@ -1,3 +1,4 @@
+import { pool } from "./db.js";
 import { validate, HttpError } from "./errors.js";
 import { registerSchema, loginSchema, profileSchema, skillsSchema, linksSchema, username } from "./validation.js";
 import { registerUser, authenticate } from "./auth-service.js";
@@ -28,3 +29,9 @@ export function validPublicName(value) {
   return parsed.data;
 }
 export async function publicProfile(req,res) { send(res,await profiles.publicProfile(validPublicName(req.params.username))); }
+
+export async function credentials(req,res) {
+  const { rows } = await pool.query("SELECT email,username FROM users WHERE id=$1", [req.userId]);
+  if (!rows[0]) throw new HttpError(404,"Account not found.");
+  send(res,rows[0]);
+}
