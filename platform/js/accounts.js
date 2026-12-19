@@ -18,6 +18,8 @@ function openRequestedCredentials() {
 function show(view) {
   for (const name of views) $("#" + name + "-view").hidden = name !== view;
   $("#workspace").hidden = view === "auth";
+  $("#logout").hidden = view === "auth";
+  $("#account-initials").hidden = view === "auth";
   document.querySelectorAll("[data-view]").forEach(b => {
     if (b.dataset.view === view) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
@@ -46,19 +48,26 @@ function auth(mode) {
   $("#login-form").hidden = mode !== "login";
   $("#register-form").hidden = mode !== "register";
   document.querySelectorAll("[data-auth]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.auth === mode)));
+  $("#auth-foot-label").textContent = mode === "login" ? "New here?" : "Already have an account?";
+  $("#auth-foot-action").textContent = mode === "login" ? "Create an account" : "Sign in";
+  $("#auth-foot-action").onclick = ()=>{notice(); auth(mode === "login" ? "register" : "login");};
 }
 function dashboard() {
   if (!profile) return auth("login");
   show("dashboard");
+  $("#editor-view").hidden = false;
+  fillEditor();
+  $("#account-initials").textContent = profile.fullName.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();
   $("#welcome").textContent = "Hi, " + profile.fullName.trim().split(/\s+/)[0];
-  const checks = [profile.title,profile.biography,profile.location,profile.skills.length];
-  const completion = checks.filter(Boolean).length * 25;
+  const checks = [profile.title,profile.biography,profile.location,profile.skills.length,profile.technologies];
+  const completion = checks.filter(Boolean).length * 20;
   $("#completion").textContent = completion + "%";
   $("#completion-bar").style.width = completion + "%";
   $("#publication").textContent = profile.published ? "Published" : "Draft";
   $("#share-url").textContent = profile.published ? publicUrl(profile.username) : "Publish your profile to activate its shareable URL.";
   $("#copy-link").disabled = !profile.published;
   $("#public-link").hidden = !profile.published;
+  $("#link-visibility").textContent = profile.published ? "Visible to everyone" : "Private draft";
   if (profile.published) $("#public-link").href = publicUrl(profile.username);
   else $("#public-link").removeAttribute("href");
   $("#publish-profile").textContent = profile.published ? "Unpublish" : "Publish profile";
@@ -100,6 +109,10 @@ function buildCard(p, headingTag = "h1") {
   header.append(element("div",p.fullName.split(/\s+/).slice(0,2).map(s=>s[0]||"").join("").toUpperCase(),"avatar"));
   const detail = element("div");
   detail.append(element(headingTag,p.fullName,"name"),element("p",p.title,"role"),element("p",p.location,"location"));
+  const status = element("div","Profile preview","availability");
+  const dot = element("span",undefined,"status-dot"); status.prepend(dot);
+  header.append(status);
+  detail.className = "identity-details";
   header.append(detail); content.append(header);
   for (const [title,values] of [["About",[p.biography]],["Technical skills",p.skills],["Interests",[p.interests]],["Technologies",[p.technologies]]]) {
     if (!values.some(Boolean)) continue;
@@ -159,7 +172,7 @@ for (const mode of ["login","register"]) {
     },form.querySelector('[type="submit"]'));
   });
 }
-$("#edit-profile").onclick = ()=>{notice(); fillEditor(); show("editor");};
+$("#edit-profile").onclick = ()=>{notice(); if ($("#editor-view").hidden) { fillEditor(); $("#editor-view").hidden = false; } $("#editor-view").scrollIntoView({behavior:"smooth"});};
 $("#cancel-edit").onclick = ()=>{notice(); dashboard();};
 $("#nav-overview").onclick = ()=>{notice(); dashboard();};
 editor.addEventListener("input", renderLive);
@@ -169,7 +182,7 @@ editor.addEventListener("submit",event=>{
 });
 $("#preview-profile").onclick = ()=>{notice(); preview(profile,"dashboard");};
 $("#preview-edits").onclick = ()=>{notice(); preview(readEditor(),"editor");};
-$("#back-preview").onclick = ()=>{notice(); previewReturn === "editor" ? show("editor") : dashboard();};
+$("#back-preview").onclick = ()=>{notice(); previewReturn === "editor" ? (show("dashboard"), $("#editor-view").hidden = false, $("#editor-view").scrollIntoView()) : dashboard();};
 $("#publish-profile").onclick = event=>run(async ()=>{
   profile = await api("/profile/me/" + (profile.published?"unpublish":"publish"),"POST");
   dashboard(); notice(profile.published ? "Profile published." : "Profile unpublished.");

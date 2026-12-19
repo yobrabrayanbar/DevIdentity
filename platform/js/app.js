@@ -28,7 +28,11 @@ for (const initialize of [
     document.querySelector(".feedback")
   ),
   () => initLinkedIn(document.querySelector(".contact")),
-  () => { document.querySelector("#year").textContent = String(new Date().getFullYear()); }
+  () => {
+    const dialog = document.querySelector("#example-details");
+    document.querySelector("[data-open-example]")?.addEventListener("click", event => { event.preventDefault(); dialog.showModal(); });
+    dialog?.querySelector(".dialog-close")?.addEventListener("click", () => dialog.close());
+  }
 ]) {
   try {
     initialize();
