@@ -14,7 +14,7 @@ export const app = express();
 app.disable("x-powered-by");
 if (config.trustProxy) app.set("trust proxy", config.trustProxy);
 app.use(helmet({ contentSecurityPolicy: { directives: {
-  defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'"],
+  defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "https://fonts.googleapis.com"], fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
   imgSrc: ["'self'","data:"], objectSrc: ["'none'"], baseUri: ["'self'"], frameAncestors: ["'none'"]
 } }, strictTransportSecurity: config.production ? undefined : false }));
 app.use(express.json({ limit: "32kb" }));
