@@ -1,17 +1,27 @@
+@media (max-width: 599px) {
+  .nav-ex, .nav-cta { display: none; }
+}
 @media (min-width: 600px) {
   .header-inner { padding: 0.85rem 2rem; }
   .page { padding: 2.5rem 2rem 1rem; }
-  .card-banner { height: 105px; padding: 1.25rem 2.25rem; }
-  .card-content { padding: 2rem 2.25rem; }
-  .identity { flex-direction: row; align-items: center; gap: 1.5rem; }
-  .avatar { width: 104px; height: 104px; border-radius: 25px; font-size: 2.4rem; flex: none; }
+  .card-banner { height: 120px; padding: 1.4rem 2.25rem; }
+  .card-content { padding: 0 2.25rem 2rem; }
+  .avatar { width: 112px; height: 112px; margin-top: -56px; border-radius: 28px; font-size: 2.4rem; }
   .profile-section { margin-top: 1.7rem; padding-top: 1.4rem; }
   .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .skills li { align-items: flex-start; flex-direction: column; padding: 1rem; }
-  .contact-row { justify-content: space-between; }
+  .contact .contact-row { justify-content: space-between; }
+  .hero .contact .contact-row { justify-content: flex-start; }
+  .features { grid-template-columns: repeat(3, 1fr); }
+  .cta-band { padding: 2.5rem 3rem; }
 }
 @media (min-width: 1024px) {
-  .page { padding-top: clamp(3rem, 6vh, 5rem); }
-  .card-content { padding: 2.25rem 3rem; }
+  .page { padding-top: clamp(2.5rem, 5vh, 4rem); }
+  .card-content { padding: 0 3rem 2.25rem; }
   .card-banner { padding-inline: 3rem; }
+  .hero { grid-template-columns: 1.05fr 1fr; gap: 3.5rem; padding: 2.5rem 0 3rem; }
+  .hero .card-banner { padding-inline: 1.75rem; }
+  .hero .card-content { padding: 0 1.75rem 1.75rem; }
+  .hero .skills { grid-template-columns: 1fr; }
+  .hero .skills li { flex-direction: row; align-items: center; }
 }

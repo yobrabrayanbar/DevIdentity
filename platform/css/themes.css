@@ -1,39 +1,45 @@
 :root {
   color-scheme: light;
-  --background: #eef2f4;
+  --background: #f3f7f6;
   --surface: #ffffff;
-  --surface-muted: #f3f6f7;
-  --text: #182b3a;
-  --secondary: #475d6b;
-  --border: #d6e0e5;
+  --surface-muted: #eef4f2;
+  --text: #10262b;
+  --secondary: #4a6068;
+  --border: #d5e4e0;
   --accent: #08776e;
   --accent-soft: #e1f3ef;
   --accent-ink: #075e56;
-  --button: #086c63;
+  --button: #08776e;
   --button-text: #ffffff;
   --focus: #087eae;
-  --banner: #173b49;
-  --banner-ink: #c0eee4;
-  --shadow: 0 18px 50px rgb(27 51 64 / 10%);
-  --radius-card: 22px;
+  --banner: #0e2a2f;
+  --banner-ink: #9fe9dc;
+  --ink: #0e2a2f;
+  --mint: #6fdbcb;
+  --spark: #f5b544;
+  --shadow: 0 24px 60px rgb(14 42 47 / 10%);
+  --radius-card: 20px;
+  --radius-control: 12px;
   --space: 0.5rem;
+  --font-display: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+  --code-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20'/%3E%3C/svg%3E");
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #101820;
-  --surface: #19242e;
-  --surface-muted: #202e39;
-  --text: #edf4f7;
-  --secondary: #adbfca;
-  --border: #344653;
+  --background: #0a1a1e;
+  --surface: #112529;
+  --surface-muted: #173037;
+  --text: #edf6f4;
+  --secondary: #a9c3bf;
+  --border: #2a474d;
   --accent: #6fdbcb;
-  --accent-soft: #193b38;
+  --accent-soft: #17403c;
   --accent-ink: #8ce7d8;
-  --button: #75dfce;
-  --button-text: #102c29;
+  --button: #6fdbcb;
+  --button-text: #0e2a2f;
   --focus: #84d8ff;
-  --banner: #18343e;
-  --banner-ink: #b3f2e6;
-  --shadow: 0 18px 50px rgb(0 0 0 / 24%);
+  --banner: #0e2a2f;
+  --banner-ink: #9fe9dc;
+  --shadow: 0 24px 60px rgb(0 0 0 / 30%);
 }
