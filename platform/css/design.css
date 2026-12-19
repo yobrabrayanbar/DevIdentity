@@ -141,3 +141,24 @@ body:has(#auth-view:not([hidden])) #notice:not(:empty) { position: relative; z-i
 .live-col .profile-section:has(.skills) h2 { display: none; }
 .live-col .identity .availability { margin: .2rem 0; }
 .live-col .skills li:nth-child(n+4) { display: none; }
+/* Match the proposal's tighter header and landing-page spacing. */
+@media (min-width: 721px) {
+  .header-inner { padding-block: clamp(1rem, 1.6vw, 1.5rem); }
+  .brand-mark { width: clamp(36px, 2.9vw, 44px); height: clamp(36px, 2.9vw, 44px); }
+  .site-nav .btn { min-height: clamp(44px, 3.6vw, 54px); }
+  .hero { padding-top: clamp(2rem, 3.8vw, 3.6rem); padding-bottom: clamp(2.75rem, 5.3vw, 5rem); }
+  .hero .card-content { padding-bottom: clamp(1.35rem, 2vw, 1.9rem); }
+  .hero .identity { gap: .5rem; }
+}
+@media (min-width: 600px) and (max-width: 720px) {
+  body:has(#auth-view:not([hidden])) .site-header { width: 50%; }
+  body:has(#auth-view:not([hidden])) .header-inner { padding: 1.5rem 1.25rem; }
+  body:has(#auth-view:not([hidden])) .brand { font-size: 1.1rem; gap: .35rem; }
+  body:has(#auth-view:not([hidden])) .brand-mark { width: 32px; height: 32px; }
+  body:has(#auth-view:not([hidden])) .header-actions .theme-toggle { width: 36px; height: 36px; min-height: 36px; }
+  .auth-split { grid-template-columns: 1fr 1fr; }
+  .auth-main { padding: 6rem 1.25rem 2rem; }
+  .auth-aside { display: flex; padding: 1.5rem; gap: 1.25rem; }
+  .auth-aside img { width: 52px; height: 52px; }
+  .auth-aside h2 { font-size: 1.8rem; }
+}
