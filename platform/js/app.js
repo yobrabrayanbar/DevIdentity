@@ -21,7 +21,7 @@ function initLinkedIn(section) {
 
 // Initialize independent controls separately so one failure cannot disable the other.
 for (const initialize of [
-  () => initTheme(document.querySelector(".theme-toggle")),
+  () => initTheme(document.querySelector("button.theme-toggle")),
   () => initClipboard(
     document.querySelector(".copy-button"),
     document.querySelector(".email-link"),

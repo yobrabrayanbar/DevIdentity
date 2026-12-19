@@ -1,5 +1,5 @@
 import { initTheme } from "./theme.js";
-initTheme(document.querySelector(".theme-toggle"));
+initTheme(document.querySelector("button.theme-toggle"));
 const $ = selector => document.querySelector(selector);
 const views = ["auth","dashboard","editor","preview"];
 const editor = $("#editor-form");
@@ -13,7 +13,7 @@ async function showCredentials() {
   $("#credentials-dialog").showModal();
 }
 function openRequestedCredentials() {
-  if (location.hash === "#credentials") run(showCredentials);
+  if (location.hash === "#credentials" && !$("#credentials-dialog").open) run(showCredentials);
 }
 function show(view) {
   for (const name of views) $("#" + name + "-view").hidden = name !== view;
@@ -162,5 +162,6 @@ $("#copy-link").onclick = event=>run(async ()=>{
 },event.currentTarget);
 $("#credentials").onclick = () => run(showCredentials);
 $("#close-credentials").onclick = () => $("#credentials-dialog").close();
+window.addEventListener("hashchange", () => { if (profile && location.hash === "#credentials" && !$("#credentials-dialog").open) run(showCredentials); });
 try { profile = await api("/auth/me"); dashboard(); openRequestedCredentials(); }
 catch (error) { auth("login"); if (error.message && !error.message.includes("expired")) notice(error.message); }

@@ -21,6 +21,13 @@ export function initTheme(button) {
   }
 
   applyTheme(theme);
+  document.addEventListener("click", event => {
+    const link = event.target.closest?.("a[data-theme-link]");
+    if (!link) return;
+    const url = new URL(link.href);
+    url.searchParams.set("theme", theme);
+    link.href = url.href;
+  });
   button.hidden = false;
   button.addEventListener("click", () => {
     preference = theme === "dark" ? "light" : "dark";
