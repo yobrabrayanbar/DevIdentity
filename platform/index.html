@@ -6,6 +6,9 @@
   <meta name="description" content="Professional developer profile of Brian Baraka Muendo, Software Engineer based in Nairobi, Kenya.">
   <meta name="color-scheme" content="light dark">
   <title>Brian Baraka Muendo | DevIdentity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
   <script src="js/theme-init.js"></script>
   <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -27,52 +30,74 @@
   </svg>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span>DevIdentity<span class="brand-dot">.</span></span></a>
+      <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span class="brand-word">Dev<b>Identity</b><span class="brand-dot">.</span></span></a>
       <div class="header-actions">
         <nav class="site-nav" aria-label="Account navigation">
-          <a class="theme-toggle" href="/app" data-theme-link>Login</a>
-          <a class="theme-toggle" href="/app#credentials" data-theme-link>Credentials</a>
+          <a class="btn btn-ghost nav-ex" href="#example">Example</a>
+          <a class="btn" href="/app" data-theme-link>Sign in</a>
+          <a class="btn btn-primary nav-cta" href="/app#register" data-theme-link>Create your profile</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>Theme</button>
       </div>
     </div>
   </header>
   <main class="page">
-    <article class="profile-card" aria-labelledby="profile-name">
-      <div class="card-banner" aria-hidden="true"><span class="banner-label"><span class="banner-line"></span> DEVELOPER PROFILE</span><div class="banner-pattern"></div></div>
-      <div class="card-content">
-        <header class="identity">
-          <div class="avatar" aria-label="Initials BM">BM</div>
-          <div class="identity-details">
-            <div class="availability"><span class="status-dot"></span> Available for opportunities</div>
-            <h1 id="profile-name">Brian Baraka Muendo</h1>
-            <p class="role">Software Engineer</p>
-            <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Nairobi, Kenya</p>
-          </div>
-        </header>
-        <section class="profile-section" aria-labelledby="about-heading">
-          <h2 id="about-heading">About</h2>
-          <p class="intro">Software Engineer focused on building practical digital products, developing reliable web applications and solving real-world problems through technology. Interested in full-stack development, backend engineering, application architecture and secure software systems.</p>
-        </section>
-        <section class="profile-section" aria-labelledby="skills-heading">
-          <h2 id="skills-heading">Technical skills</h2>
-          <ul class="skills">
-            <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span><span>Full-Stack Development</span></li>
-            <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#server"/></svg></span><span>Backend Engineering &amp; REST APIs</span></li>
-            <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#database"/></svg></span><span>Database Design &amp; Management</span></li>
-          </ul>
-        </section>
-        <section class="profile-section contact" aria-labelledby="contact-heading" data-linkedin-url="https://www.linkedin.com/in/muendo-baraka-330b262a3/">
-          <h2 id="contact-heading">Contact</h2>
-          <div class="contact-row">
-            <address><a class="email-link" href="mailto:muendobrian153@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>muendobrian153@gmail.com</span></a></address>
-            <button class="copy-button" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy email</span></button>
-            <button class="linkedin-button" type="button" aria-haspopup="dialog" aria-controls="linkedin-profile" hidden><span class="linkedin-mark" aria-hidden="true">in</span> LinkedIn</button>
-          </div>
-          <p class="feedback" role="status" aria-live="polite"></p>
-        </section>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="chip">For developers in Kenya and beyond</p>
+        <h1 id="hero-title">Your developer identity, in one link.</h1>
+        <p class="lead">Build a clean profile with your skills, projects and contacts. Put the link on your CV, LinkedIn or GitHub.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="/app#register" data-theme-link>Create your profile</a>
+          <a class="btn btn-lg" href="#example">See an example</a>
+        </div>
+        <p class="fine">Free to start. Works great on mobile.</p>
       </div>
-    </article>
+      <article id="example" class="profile-card" aria-labelledby="profile-name">
+        <div class="card-banner" aria-hidden="true"><span class="banner-label">DEVELOPER PROFILE</span></div>
+        <div class="card-content">
+          <header class="identity">
+            <div class="avatar" aria-label="Initials BM">BM</div>
+            <div class="identity-details">
+              <div class="availability"><span class="status-dot"></span> Available for opportunities</div>
+              <h2 class="name" id="profile-name">Brian Baraka Muendo</h2>
+              <p class="role">Software Engineer</p>
+              <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Nairobi, Kenya</p>
+            </div>
+          </header>
+          <section class="profile-section" aria-labelledby="about-heading">
+            <h2 id="about-heading">About</h2>
+            <p class="intro">Software Engineer focused on building practical digital products, developing reliable web applications and solving real-world problems through technology. Interested in full-stack development, backend engineering, application architecture and secure software systems.</p>
+          </section>
+          <section class="profile-section" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Technical skills</h2>
+            <ul class="skills">
+              <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span><span>Full-Stack Development</span></li>
+              <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#server"/></svg></span><span>Backend Engineering &amp; REST APIs</span></li>
+              <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#database"/></svg></span><span>Database Design &amp; Management</span></li>
+            </ul>
+          </section>
+          <section class="profile-section contact" aria-labelledby="contact-heading" data-linkedin-url="https://www.linkedin.com/in/muendo-baraka-330b262a3/">
+            <h2 id="contact-heading">Contact</h2>
+            <div class="contact-row">
+              <address><a class="email-link" href="mailto:muendobrian153@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>muendobrian153@gmail.com</span></a></address>
+              <button class="copy-button" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy email</span></button>
+              <button class="linkedin-button" type="button" aria-haspopup="dialog" aria-controls="linkedin-profile" hidden><span class="linkedin-mark" aria-hidden="true">in</span> LinkedIn</button>
+            </div>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+      </article>
+    </section>
+    <section class="features" aria-label="Why DevIdentity">
+      <div class="feature"><h3>Build in minutes</h3><p>Fill in name, title, bio and skills. No design work needed.</p></div>
+      <div class="feature"><h3>One link to share</h3><p>A fast public page that looks sharp on any phone.</p></div>
+      <div class="feature"><h3>You stay in control</h3><p>Publish or hide your page, and choose whether your email shows.</p></div>
+    </section>
+    <section class="cta-band" aria-label="Get started">
+      <h2>Ready to be found?</h2>
+      <a class="btn btn-mint btn-lg" href="/app#register" data-theme-link>Create your profile</a>
+    </section>
     <footer class="site-footer">DevIdentity <span aria-hidden="true">·</span> © <span id="year">2026</span> Brian Baraka Muendo</footer>
   </main>
   <dialog id="linkedin-profile" class="linkedin-dialog" aria-labelledby="linkedin-title">

@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Account workspace | DevIdentity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
   <script src="/js/theme-init.js"></script>
   <link rel="stylesheet" href="/css/themes.css">
   <link rel="stylesheet" href="/css/styles.css">
@@ -14,84 +17,109 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span>DevIdentity<span class="brand-dot">.</span></span></a>
+      <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span class="brand-word">Dev<b>Identity</b><span class="brand-dot">.</span></span></a>
       <div class="header-actions">
-        <nav class="site-nav" aria-label="Account navigation">
-          <a class="theme-toggle" href="/app" data-theme-link>Login</a>
-          <a class="theme-toggle" href="/app#credentials" data-theme-link>Credentials</a>
-        </nav>
         <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>Theme</button>
       </div>
     </div>
   </header>
   <main class="page account-page">
     <p id="notice" role="status" aria-live="polite"></p>
-    <section id="auth-view" class="workspace-card" hidden>
-      <div class="view-switch"><button type="button" data-auth="login">Sign in</button><button type="button" data-auth="register">Create account</button></div>
-      <form id="login-form">
-        <h1>Welcome back</h1><p class="intro">Sign in to manage your developer profile.</p>
-        <label>Email or username<input name="identifier" autocomplete="username" required maxlength="254"></label>
-        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-        <label class="check"><input type="checkbox" data-password-toggle> Show password</label>
-        <button class="copy-button" type="submit">Sign in</button>
-      </form>
-      <form id="register-form" hidden>
-        <h1>Create your account</h1><p class="intro">Build a shareable developer profile.</p>
-        <label>Full name<input name="fullName" autocomplete="name" minlength="2" maxlength="100" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-        <label>Username<input name="username" autocomplete="username" pattern="[a-z0-9][a-z0-9-]{1,28}[a-z0-9]" minlength="3" maxlength="30" required></label>
-        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
-        <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required></label>
-        <label class="check"><input type="checkbox" data-password-toggle> Show passwords</label>
-        <button class="copy-button" type="submit">Create account</button>
-      </form>
-    </section>
-    <section id="dashboard-view" class="workspace-card" hidden>
-      <h1 id="welcome"></h1><p class="intro">Manage your professional page.</p>
-      <div class="dashboard-stats"><div><span>Profile completion</span><strong id="completion"></strong></div><div><span>Publishing status</span><strong id="publication"></strong></div></div>
-      <p id="share-url" class="share-url"></p>
-      <a id="public-link" class="linkedin-link" target="_blank" rel="noopener noreferrer" hidden>Open public profile ↗</a>
-      <div class="action-row">
-        <button class="copy-button" type="button" id="edit-profile">Edit profile</button>
-        <button class="theme-toggle" type="button" id="preview-profile">Preview</button>
-        <button class="theme-toggle" type="button" id="publish-profile"></button>
-        <button class="theme-toggle" type="button" id="copy-link">Copy link</button>
-        <button class="theme-toggle" type="button" id="credentials">Credentials</button>
-        <button class="theme-toggle" type="button" id="logout">Sign out</button>
+    <section id="auth-view" class="workspace-card auth-split" hidden>
+      <div class="auth-main">
+        <div class="view-switch"><button type="button" data-auth="login">Sign in</button><button type="button" data-auth="register">Create account</button></div>
+        <form id="login-form">
+          <h1>Welcome back</h1><p class="intro">Sign in to manage your developer profile.</p>
+          <label>Email or username<input name="identifier" autocomplete="username" required maxlength="254"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <label class="check"><input type="checkbox" data-password-toggle> Show password</label>
+          <button class="copy-button" type="submit">Sign in</button>
+        </form>
+        <form id="register-form" hidden>
+          <h1>Create your account</h1><p class="intro">Build a shareable developer profile.</p>
+          <label>Full name<input name="fullName" autocomplete="name" minlength="2" maxlength="100" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Username<input name="username" autocomplete="username" pattern="[a-z0-9][a-z0-9-]{1,28}[a-z0-9]" minlength="3" maxlength="30" required></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+          <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required></label>
+          <label class="check"><input type="checkbox" data-password-toggle> Show passwords</label>
+          <button class="copy-button" type="submit">Create account</button>
+        </form>
       </div>
+      <aside class="auth-aside" aria-hidden="true">
+        <img src="/css/brand.svg" alt="" width="72" height="72">
+        <h2>Be the developer people can find.</h2>
+        <p>One profile, one link, always up to date.</p>
+      </aside>
     </section>
-    <section id="editor-view" class="workspace-card" hidden>
-      <h1>Edit profile</h1><p class="intro">Changes to a published profile become visible when saved.</p>
-      <form id="editor-form">
-        <div class="field-grid">
-          <label>Full name<input name="fullName" minlength="2" maxlength="100" required></label>
-          <label>Username<input name="username" pattern="[a-z0-9][a-z0-9-]{1,28}[a-z0-9]" minlength="3" maxlength="30" required></label>
-          <label>Professional title<input name="title" maxlength="100"></label>
-          <label>Location<input name="location" maxlength="100"></label>
-        </div>
-        <label>Biography<textarea name="biography" maxlength="1200" rows="5"></textarea></label>
-        <label>Skills <small>One per line, up to 20</small><textarea name="skills" rows="4" maxlength="1220"></textarea></label>
-        <label>Interests<textarea name="interests" maxlength="500" rows="2"></textarea></label>
-        <label>Technologies<textarea name="technologies" maxlength="500" rows="2"></textarea></label>
-        <div class="field-grid">
-          <label>GitHub URL<input name="github" type="url" maxlength="500"></label>
-          <label>LinkedIn URL<input name="linkedin" type="url" maxlength="500"></label>
-          <label>Website URL<input name="website" type="url" maxlength="500"></label>
-          <label>Accent colour<select name="accent"><option value="teal">Teal</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="amber">Amber</option></select></label>
-          <label>Contact email<input name="contactEmail" type="email" maxlength="254"></label>
-        </div>
-        <label class="check"><input name="showEmail" type="checkbox"> Display contact email publicly</label>
-        <div class="action-row">
-          <button class="copy-button" type="submit">Save changes</button>
-          <button class="theme-toggle" type="button" id="preview-edits">Preview changes</button>
-          <button class="theme-toggle" type="button" id="cancel-edit">Dashboard</button>
-        </div>
-      </form>
-    </section>
-    <section id="preview-view" hidden>
-      <div id="preview-card"></div>
-      <div class="action-row"><button class="theme-toggle" type="button" id="back-preview">Back</button></div>
-    </section>
+    <div id="workspace" class="workspace-shell" hidden>
+      <nav class="side-nav" aria-label="Workspace">
+        <button class="side-link" type="button" id="nav-overview" data-view="dashboard">Overview</button>
+        <button class="side-link" type="button" id="edit-profile" data-view="editor">Edit profile</button>
+        <button class="side-link" type="button" id="preview-profile" data-view="preview">Preview</button>
+        <button class="side-link" type="button" id="credentials">Credentials</button>
+      </nav>
+      <div class="workspace-main">
+        <section id="dashboard-view" class="dash" hidden>
+          <div class="dash-head">
+            <div><h1 id="welcome"></h1><p class="intro">Manage your professional page.</p></div>
+            <div class="action-row">
+              <span class="chip"><span class="dot"></span><span id="publication"></span></span>
+              <button class="btn" type="button" id="copy-link">Copy link</button>
+              <button class="btn btn-primary" type="button" id="publish-profile"></button>
+            </div>
+          </div>
+          <div class="panel link-bar">
+            <div><span class="eyebrow">Your public link</span><p id="share-url" class="share-url"></p></div>
+            <a id="public-link" class="btn" target="_blank" rel="noopener noreferrer" hidden>Open public profile ↗</a>
+          </div>
+          <div class="panel">
+            <div class="row-between"><strong>Profile completion</strong><strong id="completion"></strong></div>
+            <div class="progress" aria-hidden="true"><span id="completion-bar"></span></div>
+            <p class="hint">Add your title, biography, location and skills to reach 100%.</p>
+          </div>
+          <div class="action-row"><button class="btn" type="button" id="logout">Sign out</button></div>
+        </section>
+        <section id="editor-view" hidden>
+          <div class="workspace-card">
+            <h1>Edit profile</h1><p class="intro">Changes to a published profile become visible when saved.</p>
+            <form id="editor-form">
+              <div class="field-grid">
+                <label>Full name<input name="fullName" minlength="2" maxlength="100" required></label>
+                <label>Username<input name="username" pattern="[a-z0-9][a-z0-9-]{1,28}[a-z0-9]" minlength="3" maxlength="30" required></label>
+                <label>Professional title<input name="title" maxlength="100"></label>
+                <label>Location<input name="location" maxlength="100"></label>
+              </div>
+              <label>Biography<textarea name="biography" maxlength="1200" rows="5"></textarea></label>
+              <label>Skills <small>One per line, up to 20</small><textarea name="skills" rows="4" maxlength="1220"></textarea></label>
+              <label>Interests<textarea name="interests" maxlength="500" rows="2"></textarea></label>
+              <label>Technologies<textarea name="technologies" maxlength="500" rows="2"></textarea></label>
+              <div class="field-grid">
+                <label>GitHub URL<input name="github" type="url" maxlength="500"></label>
+                <label>LinkedIn URL<input name="linkedin" type="url" maxlength="500"></label>
+                <label>Website URL<input name="website" type="url" maxlength="500"></label>
+                <label>Accent colour<select name="accent"><option value="teal">Teal</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="amber">Amber</option></select></label>
+                <label>Contact email<input name="contactEmail" type="email" maxlength="254"></label>
+              </div>
+              <label class="check"><input name="showEmail" type="checkbox"> Display contact email publicly</label>
+              <div class="action-row">
+                <button class="copy-button" type="submit">Save changes</button>
+                <button class="theme-toggle" type="button" id="preview-edits">Preview changes</button>
+                <button class="theme-toggle" type="button" id="cancel-edit">Dashboard</button>
+              </div>
+            </form>
+          </div>
+          <aside class="live-col" aria-label="Live preview">
+            <span class="eyebrow">Live preview</span>
+            <div id="live-preview"></div>
+          </aside>
+        </section>
+        <section id="preview-view" hidden>
+          <div id="preview-card"></div>
+          <div class="action-row"><button class="theme-toggle" type="button" id="back-preview">Back</button></div>
+        </section>
+      </div>
+    </div>
     <dialog id="credentials-dialog" class="workspace-card" aria-labelledby="credentials-title">
       <h2 id="credentials-title">Account credentials</h2>
       <p>Username <strong id="credential-username"></strong></p>
