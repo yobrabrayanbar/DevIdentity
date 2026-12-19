@@ -178,7 +178,9 @@ $("#nav-overview").onclick = ()=>{notice(); dashboard();};
 editor.addEventListener("input", renderLive);
 editor.addEventListener("submit",event=>{
   event.preventDefault();
-  run(async ()=>{profile = await api("/profile/me","PUT",readEditor()); dashboard(); notice("Profile saved.");},editor.querySelector('[type="submit"]'));
+  $("#publish-profile").disabled = true;
+  run(async ()=>{profile = await api("/profile/me","PUT",readEditor()); dashboard(); notice("Profile saved.");},editor.querySelector('[type="submit"]'))
+    .finally(()=>{$("#publish-profile").disabled = false;});
 });
 $("#preview-profile").onclick = ()=>{notice(); preview(profile,"dashboard");};
 $("#preview-edits").onclick = ()=>{notice(); preview(readEditor(),"editor");};
