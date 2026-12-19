@@ -19,7 +19,7 @@ export function publicPage(p, origin) {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
     <script src="/js/theme-init.js"></script><link rel="stylesheet" href="/css/themes.css">
     <link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/responsive.css">
-    <link rel="stylesheet" href="/css/accounts.css"><script type="module" src="/js/public.js"></script>
+    <link rel="stylesheet" href="/css/accounts.css"><link rel="stylesheet" href="/css/design.css"><script type="module" src="/js/public.js"></script>
     </head><body><header class="site-header">
     <div class="header-inner">
       <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span class="brand-word">Dev<b>Identity</b><span class="brand-dot">.</span></span></a>
@@ -32,7 +32,7 @@ export function publicPage(p, origin) {
     </div>
   </header>
     <main class="page"><article class="profile-card"><div class="card-banner" aria-hidden="true"><span class="banner-label">DEVELOPER PROFILE</span></div>
-    <div class="card-content"><header class="identity"><div class="avatar">${e(initials)}</div><div>
+    <div class="card-content"><header class="identity"><div class="avatar">${e(initials)}</div><div class="availability"><span class="status-dot"></span> Published profile</div><div class="identity-details">
     <h1 class="name">${e(p.fullName)}</h1><p class="role">${e(p.title)}</p><p class="location">${e(p.location)}</p></div></header>
     <section class="profile-section"><h2>About</h2><p class="intro">${e(p.biography)}</p></section>
     <section class="profile-section"><h2>Technical skills</h2><ul class="skills">${skills}</ul></section>
