@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Professional developer profile of Brian Baraka Muendo, Software Engineer based in Nairobi, Kenya.">
+  <meta name="color-scheme" content="light dark">
+  <title>Brian Baraka Muendo | DevIdentity</title>
+  <script>
+// Run before stylesheets to restore the theme before the first paint.
+(() => {
+  const key = "devidentity-theme";
+  let saved;
+  try { saved = localStorage.getItem(key); } catch { /* Storage may be blocked. */ }
+  const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+  document.documentElement.dataset.theme =
+    saved === "light" || saved === "dark" ? saved : systemDark ? "dark" : "light";
+})();
+
+</script>
+  <style>
+:root {
+  color-scheme: light;
+  --background: #eef2f4;
+  --surface: #ffffff;
+  --surface-muted: #f3f6f7;
+  --text: #182b3a;
+  --secondary: #475d6b;
+  --border: #d6e0e5;
+  --accent: #08776e;
+  --accent-soft: #e1f3ef;
+  --accent-ink: #075e56;
+  --button: #086c63;
+  --button-text: #ffffff;
+  --focus: #087eae;
+  --banner: #173b49;
+  --banner-ink: #c0eee4;
+  --shadow: 0 18px 50px rgb(27 51 64 / 10%);
+  --radius-card: 22px;
+  --space: 0.5rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101820;
+  --surface: #19242e;
+  --surface-muted: #202e39;
+  --text: #edf4f7;
+  --secondary: #adbfca;
+  --border: #344653;
+  --accent: #6fdbcb;
+  --accent-soft: #193b38;
+  --accent-ink: #8ce7d8;
+  --button: #75dfce;
+  --button-text: #102c29;
+  --focus: #84d8ff;
+  --banner: #18343e;
+  --banner-ink: #b3f2e6;
+  --shadow: 0 18px 50px rgb(0 0 0 / 24%);
+}
+
+</style>
+  <style>
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-width: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.header-inner {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 750; font-size: 1.15rem; letter-spacing: -0.045em; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.brand-dot { color: var(--accent); }
+.theme-toggle, .copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.theme-toggle { padding: 0.5rem 0.85rem; border: 1px solid var(--border); color: var(--text); background: var(--surface-muted); }
+.theme-toggle:hover, .email-link:hover { color: var(--accent-ink); }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-moon { display: block; }
+.page { padding: 1.5rem 1rem 1rem; }
+.profile-card {
+  max-width: 880px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.card-banner {
+  height: 88px;
+  position: relative;
+  overflow: hidden;
+  background: var(--banner);
+  color: var(--banner-ink);
+  display: flex;
+  align-items: flex-start;
+  padding: 1rem 1.25rem;
+}
+.banner-label { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.55rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; }
+.banner-line { width: 19px; height: 2px; background: currentColor; }
+.banner-pattern {
+  position: absolute;
+  right: -30px;
+  top: -90px;
+  width: 280px;
+  height: 210px;
+  transform: rotate(-22deg);
+  background: repeating-linear-gradient(90deg, transparent 0 19px, rgb(151 225 211 / 18%) 20px 21px);
+  border: 1px solid rgb(151 225 211 / 25%);
+  border-radius: 45px;
+}
+.card-content { padding: 1.25rem; }
+.identity { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.avatar {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 21px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  color: var(--accent-ink);
+  font-size: 1.8rem;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 99px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.13; letter-spacing: -0.055em; margin: 0.55rem 0 0.2rem; }
+.role { font-size: 1.13rem; font-weight: 600; color: var(--secondary); }
+.location { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.5rem; font-size: 0.9rem; color: var(--secondary); }
+.location .icon { width: 16px; height: 16px; }
+.profile-section { border-top: 1px solid var(--border); margin-top: 1.5rem; padding-top: 1.25rem; }
+h2 { font-size: 1.1rem; line-height: 1.3; letter-spacing: -0.025em; margin-bottom: 0.7rem; }
+.intro { color: var(--secondary); max-width: 70ch; }
+.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.skills li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.skill-icon { color: var(--accent-ink); display: flex; }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+address { font-style: normal; min-width: 0; }
+.email-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.95rem; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.linkedin-link { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+.linkedin-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.linkedin-button:hover, .dialog-close:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.linkedin-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font: 750 15px/1 system-ui, sans-serif;
+}
+.linkedin-dialog {
+  width: min(540px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.linkedin-dialog::backdrop { background: rgb(10 22 30 / 60%); }
+.dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 650;
+}
+.dialog-close {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 1.5rem;
+}
+.dialog-content { padding: clamp(1.25rem, 4vw, 2rem); }
+.dialog-content .avatar { margin-bottom: 1rem; }
+.dialog-content h2 { font-size: 1.7rem; margin-bottom: 0.2rem; }
+.dialog-content h3 { margin: 0 0 0.6rem; font-size: 1.05rem; }
+.summary-skills { margin: 0; padding-left: 1.25rem; color: var(--secondary); }
+.summary-note { margin-top: 1.25rem; font-size: 0.8rem; color: var(--secondary); }
+.copy-button { background: var(--button); color: var(--button-text); border: 1px solid transparent; padding: 0.55rem 0.9rem; }
+.copy-button:hover { filter: brightness(0.93); }
+.copy-button:active, .theme-toggle:active { transform: translateY(1px); }
+.feedback { color: var(--secondary); font-size: 0.85rem; }
+.feedback:not(:empty) { margin-top: 0.5rem; }
+.site-footer { text-align: center; color: var(--secondary); font-size: 0.8rem; padding: 1.3rem 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle, .copy-button, .email-link { transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; }
+}
+
+</style>
+  <style>
+@media (min-width: 600px) {
+  .header-inner { padding: 0.85rem 2rem; }
+  .page { padding: 2.5rem 2rem 1rem; }
+  .card-banner { height: 105px; padding: 1.25rem 2.25rem; }
+  .card-content { padding: 2rem 2.25rem; }
+  .identity { flex-direction: row; align-items: center; gap: 1.5rem; }
+  .avatar { width: 104px; height: 104px; border-radius: 25px; font-size: 2.4rem; flex: none; }
+  .profile-section { margin-top: 1.7rem; padding-top: 1.4rem; }
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .skills li { align-items: flex-start; flex-direction: column; padding: 1rem; }
+  .contact-row { justify-content: space-between; }
+}
+@media (min-width: 1024px) {
+  .page { padding-top: clamp(3rem, 6vh, 5rem); }
+  .card-content { padding: 2.25rem 3rem; }
+  .card-banner { padding-inline: 3rem; }
+}
+
+</style>
+  
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01m4-10h6m-6 10h6"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#code"/></svg></span><span>DevIdentity<span class="brand-dot">.</span></span></div>
+      <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg class="icon theme-sun"><use href="#sun"/></svg>
+        <svg class="icon theme-moon"><use href="#moon"/></svg>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+  <main class="page">
+    <article class="profile-card" aria-labelledby="profile-name">
+      <div class="card-banner" aria-hidden="true"><span class="banner-label"><span class="banner-line"></span> DEVELOPER PROFILE</span><div class="banner-pattern"></div></div>
+      <div class="card-content">
+        <header class="identity">
+          <div class="avatar" aria-label="Initials BM">BM</div>
+          <div class="identity-details">
+            <div class="availability"><span class="status-dot"></span> Available for opportunities</div>
+            <h1 id="profile-name">Brian Baraka Muendo</h1>
+            <p class="role">Software Engineer</p>
+            <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Nairobi, Kenya</p>
+          </div>
+        </header>
+        <section class="profile-section" aria-labelledby="about-heading">
+          <h2 id="about-heading">About</h2>
+          <p class="intro">Software Engineer focused on building practical digital products, developing reliable web applications and solving real-world problems through technology. Interested in full-stack development, backend engineering, application architecture and secure software systems.</p>
+        </section>
+        <section class="profile-section" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <ul class="skills">
+            <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span><span>Full-Stack Development</span></li>
+            <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#server"/></svg></span><span>Backend Engineering &amp; REST APIs</span></li>
+            <li><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#database"/></svg></span><span>Database Design &amp; Management</span></li>
+          </ul>
+        </section>
+        <section class="profile-section contact" aria-labelledby="contact-heading" data-linkedin-url="https://www.linkedin.com/in/muendo-baraka-330b262a3/">
+          <h2 id="contact-heading">Contact</h2>
+          <div class="contact-row">
+            <address><a class="email-link" href="mailto:muendobrian153@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>muendobrian153@gmail.com</span></a></address>
+            <button class="copy-button" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy email</span></button>
+            <button class="linkedin-button" type="button" aria-haspopup="dialog" aria-controls="linkedin-profile" hidden><span class="linkedin-mark" aria-hidden="true">in</span> LinkedIn</button>
+          </div>
+          <p class="feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </article>
+    <footer class="site-footer">DevIdentity <span aria-hidden="true">·</span> © <span id="year">2026</span> Brian Baraka Muendo</footer>
+  </main>
+  <dialog id="linkedin-profile" class="linkedin-dialog" aria-labelledby="linkedin-title">
+    <div class="dialog-header">
+      <span class="linkedin-mark" aria-hidden="true">in</span>
+      <span>LinkedIn profile</span>
+      <button class="dialog-close" type="button" aria-label="Close LinkedIn profile">×</button>
+    </div>
+    <div class="dialog-content">
+      <h2 id="linkedin-title">LinkedIn profile</h2>
+      <p class="summary-note">The LinkedIn public profile badge is no longer available. Open the profile to view current details and skills.</p>
+      <a class="linkedin-link" target="_blank" rel="noopener noreferrer">View full profile and skills on LinkedIn ↗</a>
+    </div>
+  </dialog>
+<script>
+(() => {
+"use strict";
+const storageKey = "devidentity-theme";
+
+function readPreference() {
+  try {
+    const value = localStorage.getItem(storageKey);
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function initTheme(button) {
+  const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+  let preference = readPreference();
+  let theme = document.documentElement.dataset.theme || "light";
+
+  function applyTheme(next) {
+    theme = next;
+    document.documentElement.dataset.theme = next;
+    button.setAttribute("aria-pressed", String(next === "dark"));
+  }
+
+  applyTheme(theme);
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    preference = theme === "dark" ? "light" : "dark";
+    applyTheme(preference);
+    try { localStorage.setItem(storageKey, preference); } catch { /* Keep the in-memory choice. */ }
+  });
+  media?.addEventListener?.("change", (event) => {
+    if (!preference) applyTheme(event.matches ? "dark" : "light");
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== storageKey && event.key !== null) return;
+    preference = readPreference();
+    applyTheme(preference || (media?.matches ? "dark" : "light"));
+  });
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Try the selection-based fallback if permission was denied.
+    }
+  }
+  const previousFocus = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.readOnly = true;
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.append(field);
+  let copied = false;
+  try {
+    field.select();
+    copied = typeof document.execCommand === "function" && document.execCommand("copy");
+  } catch {
+    copied = false;
+  } finally {
+    field.remove();
+    previousFocus?.focus();
+  }
+  return copied;
+}
+
+function initClipboard(button, emailLink, feedback) {
+  let timer;
+  const label = button.querySelector("span");
+  const email = emailLink.getAttribute("href").slice("mailto:".length);
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    clearTimeout(timer);
+    try {
+      const copied = await copyText(email);
+      label.textContent = copied ? "Copied" : "Copy email";
+      feedback.textContent = copied
+        ? "Email address copied to clipboard."
+        : "Could not copy. Select the email address to copy it manually.";
+    } catch {
+      label.textContent = "Copy email";
+      feedback.textContent = "Could not copy. Select the email address to copy it manually.";
+    } finally {
+      button.disabled = false;
+      timer = setTimeout(() => {
+        label.textContent = "Copy email";
+        feedback.textContent = "";
+      }, 3500);
+    }
+  });
+}
+
+
+
+function initLinkedIn(section) {
+  const button = section.querySelector(".linkedin-button");
+  const dialog = document.querySelector("#linkedin-profile");
+  if (typeof dialog.showModal !== "function") return;
+  const link = dialog.querySelector(".linkedin-link");
+  const configured = section.dataset.linkedinUrl.trim();
+  if (!configured) return;
+  let url;
+  try { url = new URL(configured); } catch { return; }
+  if (url.protocol !== "https:" || !["linkedin.com", "www.linkedin.com"].includes(url.hostname) ||
+      !/^\/in\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname) || url.username || url.password) return;
+  link.href = url.href;
+  button.hidden = false;
+  button.addEventListener("click", () => dialog.showModal());
+  dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => button.focus());
+}
+
+// Initialize independent controls separately so one failure cannot disable the other.
+for (const initialize of [
+  () => initTheme(document.querySelector(".theme-toggle")),
+  () => initClipboard(
+    document.querySelector(".copy-button"),
+    document.querySelector(".email-link"),
+    document.querySelector(".feedback")
+  ),
+  () => initLinkedIn(document.querySelector(".contact")),
+  () => { document.querySelector("#year").textContent = String(new Date().getFullYear()); }
+]) {
+  try {
+    initialize();
+  } catch (error) {
+    console.error("DevIdentity initialization failed:", error);
+  }
+}
+
+})();
+</script>
+</body>
+</html>
