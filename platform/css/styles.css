@@ -212,3 +212,11 @@ address { font-style: normal; min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .theme-toggle, .copy-button, .email-link { transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; }
 }
+
+/* Shared navigation and logo on the homepage, account workspace and profiles. */
+.header-inner { flex-wrap: wrap; }
+.brand { color: var(--text); text-decoration: none; }
+.brand-mark { display: block; width: 36px; height: 36px; flex: none; }
+.header-actions, .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.header-actions { margin-left: auto; }
+.site-nav a { text-decoration: none; }
