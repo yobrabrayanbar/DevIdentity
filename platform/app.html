@@ -12,10 +12,18 @@
   <script type="module" src="/js/accounts.js"></script>
 </head>
 <body>
-  <header class="site-header"><div class="header-inner">
-    <a class="brand" href="/">DevIdentity<span class="brand-dot">.</span></a>
-    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">Theme</button>
-  </div></header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span>DevIdentity<span class="brand-dot">.</span></span></a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Account navigation">
+          <a class="theme-toggle" href="/app" data-theme-link>Login</a>
+          <a class="theme-toggle" href="/app#credentials" data-theme-link>Credentials</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>Theme</button>
+      </div>
+    </div>
+  </header>
   <main class="page account-page">
     <p id="notice" role="status" aria-live="polite"></p>
     <section id="auth-view" class="workspace-card" hidden>

@@ -27,13 +27,14 @@
   </svg>
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#code"/></svg></span><span>DevIdentity<span class="brand-dot">.</span></span></div>
-      <div class="header-actions"><a class="account-nav" href="/app">Accounts</a>
-      <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
-        <svg class="icon theme-sun"><use href="#sun"/></svg>
-        <svg class="icon theme-moon"><use href="#moon"/></svg>
-        <span class="theme-label">Theme</span>
-      </button></div>
+      <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span>DevIdentity<span class="brand-dot">.</span></span></a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Account navigation">
+          <a class="theme-toggle" href="/app" data-theme-link>Login</a>
+          <a class="theme-toggle" href="/app#credentials" data-theme-link>Credentials</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>Theme</button>
+      </div>
     </div>
   </header>
   <main class="page">
