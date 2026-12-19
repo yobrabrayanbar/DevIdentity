@@ -1,0 +1,31 @@
+const escape = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+})[c]);
+export function publicPage(p, origin) {
+  const e = escape;
+  const initials = p.fullName.split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();
+  const skills = p.skills.map(s=>`<li><span>${e(s)}</span></li>`).join("");
+  const links = p.socialLinks.map(l=>`<a class="linkedin-link" href="${e(l.url)}" target="_blank" rel="noopener noreferrer">${e(l.platform)}</a>`).join("");
+  const email = p.showEmail && p.contactEmail ? `<a class="email-link" href="mailto:${e(p.contactEmail)}">${e(p.contactEmail)}</a>` : "";
+  return `<!doctype html><html lang="en" data-accent="${e(p.accent)}"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${e(p.fullName)} · ${e(p.title)} | DevIdentity</title>
+    <meta name="description" content="${e(p.biography.slice(0,160))}">
+    <meta property="og:title" content="${e(p.fullName)} | DevIdentity">
+    <meta property="og:description" content="${e(p.biography.slice(0,160))}">
+    <meta property="og:url" content="${e(origin+p.path)}">
+    <script src="/js/theme-init.js"></script><link rel="stylesheet" href="/css/themes.css">
+    <link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/accounts.css"><script type="module" src="/js/public.js"></script>
+    </head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/">DevIdentity.</a>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">Theme</button></div></header>
+    <main class="page"><article class="profile-card"><div class="card-banner" aria-hidden="true"><span class="banner-label">DEVELOPER PROFILE</span></div>
+    <div class="card-content"><header class="identity"><div class="avatar">${e(initials)}</div><div>
+    <h1>${e(p.fullName)}</h1><p class="role">${e(p.title)}</p><p class="location">${e(p.location)}</p></div></header>
+    <section class="profile-section"><h2>About</h2><p class="intro">${e(p.biography)}</p></section>
+    <section class="profile-section"><h2>Technical skills</h2><ul class="skills">${skills}</ul></section>
+    ${p.interests ? `<section class="profile-section"><h2>Interests</h2><p>${e(p.interests)}</p></section>` : ""}
+    ${p.technologies ? `<section class="profile-section"><h2>Technologies</h2><p>${e(p.technologies)}</p></section>` : ""}
+    ${email || links ? `<section class="profile-section"><h2>Contact &amp; links</h2><div class="contact-row">${email}${links}</div></section>` : ""}
+    </div></article><footer class="site-footer">DevIdentity</footer></main></body></html>`;
+}
