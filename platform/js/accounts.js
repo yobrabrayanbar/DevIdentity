@@ -17,6 +17,11 @@ function openRequestedCredentials() {
 }
 function show(view) {
   for (const name of views) $("#" + name + "-view").hidden = name !== view;
+  $("#workspace").hidden = view === "auth";
+  document.querySelectorAll("[data-view]").forEach(b => {
+    if (b.dataset.view === view) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
   window.scrollTo(0,0);
 }
 function notice(message = "") { $("#notice").textContent = message; }
@@ -45,9 +50,11 @@ function auth(mode) {
 function dashboard() {
   if (!profile) return auth("login");
   show("dashboard");
-  $("#welcome").textContent = "Welcome, " + profile.fullName;
+  $("#welcome").textContent = "Hi, " + profile.fullName.trim().split(/\s+/)[0];
   const checks = [profile.title,profile.biography,profile.location,profile.skills.length];
-  $("#completion").textContent = checks.filter(Boolean).length * 25 + "%";
+  const completion = checks.filter(Boolean).length * 25;
+  $("#completion").textContent = completion + "%";
+  $("#completion-bar").style.width = completion + "%";
   $("#publication").textContent = profile.published ? "Published" : "Draft";
   $("#share-url").textContent = profile.published ? publicUrl(profile.username) : "Publish your profile to activate its shareable URL.";
   $("#copy-link").disabled = !profile.published;
@@ -64,6 +71,7 @@ function fillEditor() {
   for (const platform of ["github","linkedin","website"]) {
     editor.elements[platform].value = profile.socialLinks.find(l=>l.platform===platform)?.url || "";
   }
+  renderLive();
 }
 function readEditor() {
   const f = new FormData(editor);
@@ -79,15 +87,19 @@ function element(tag, text, className) {
   if (className) node.className = className;
   return node;
 }
-function preview(p, from) {
-  previewReturn = from;
+const platformLabels = { github: "GitHub", linkedin: "LinkedIn", website: "Website" };
+function buildCard(p, headingTag = "h1") {
   const card = element("article",undefined,"profile-card");
   card.dataset.accent = p.accent;
+  const banner = element("div",undefined,"card-banner");
+  banner.setAttribute("aria-hidden","true");
+  banner.append(element("span","DEVELOPER PROFILE","banner-label"));
+  card.append(banner);
   const content = element("div",undefined,"card-content");
   const header = element("header",undefined,"identity");
   header.append(element("div",p.fullName.split(/\s+/).slice(0,2).map(s=>s[0]||"").join("").toUpperCase(),"avatar"));
   const detail = element("div");
-  detail.append(element("h1",p.fullName),element("p",p.title,"role"),element("p",p.location,"location"));
+  detail.append(element(headingTag,p.fullName,"name"),element("p",p.title,"role"),element("p",p.location,"location"));
   header.append(detail); content.append(header);
   for (const [title,values] of [["About",[p.biography]],["Technical skills",p.skills],["Interests",[p.interests]],["Technologies",[p.technologies]]]) {
     if (!values.some(Boolean)) continue;
@@ -102,20 +114,26 @@ function preview(p, from) {
   const contact = element("section",undefined,"profile-section");
   const row = element("div",undefined,"contact-row");
   if (p.showEmail && p.contactEmail) {
-    const link = element("a",p.contactEmail,"email-link");
-    link.href = "mailto:" + p.contactEmail;
+    const link = element("a","Email me","btn btn-primary");
+    link.href = "mailto:" + p.contactEmail; link.title = p.contactEmail;
     row.append(link);
   }
   for (const item of p.socialLinks) {
     try {
       const url = new URL(item.url);
       if (!["https:","http:"].includes(url.protocol) || url.username || url.password) continue;
-      const link = element("a",item.platform,"linkedin-link");
+      const link = element("a",platformLabels[item.platform] || item.platform,"btn");
       link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; row.append(link);
     } catch { /* Incomplete URLs are omitted from the preview. */ }
   }
   if (row.children.length) { contact.append(element("h2","Contact & links"),row); content.append(contact); }
-  card.append(content); $("#preview-card").replaceChildren(card); show("preview");
+  card.append(content);
+  return card;
+}
+function renderLive() { $("#live-preview").replaceChildren(buildCard(readEditor(),"h2")); }
+function preview(p, from) {
+  previewReturn = from;
+  $("#preview-card").replaceChildren(buildCard(p)); show("preview");
 }
 async function run(action, button) {
   notice();
@@ -143,6 +161,8 @@ for (const mode of ["login","register"]) {
 }
 $("#edit-profile").onclick = ()=>{notice(); fillEditor(); show("editor");};
 $("#cancel-edit").onclick = ()=>{notice(); dashboard();};
+$("#nav-overview").onclick = ()=>{notice(); dashboard();};
+editor.addEventListener("input", renderLive);
 editor.addEventListener("submit",event=>{
   event.preventDefault();
   run(async ()=>{profile = await api("/profile/me","PUT",readEditor()); dashboard(); notice("Profile saved.");},editor.querySelector('[type="submit"]'));
@@ -164,4 +184,4 @@ $("#credentials").onclick = () => run(showCredentials);
 $("#close-credentials").onclick = () => $("#credentials-dialog").close();
 window.addEventListener("hashchange", () => { if (profile && location.hash === "#credentials" && !$("#credentials-dialog").open) run(showCredentials); });
 try { profile = await api("/auth/me"); dashboard(); openRequestedCredentials(); }
-catch (error) { auth("login"); if (error.message && !error.message.includes("expired")) notice(error.message); }
+catch (error) { auth(location.hash === "#register" ? "register" : "login"); if (error.message && !error.message.includes("expired")) notice(error.message); }
