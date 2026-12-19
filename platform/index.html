@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/accounts.css">
+  <link rel="stylesheet" href="css/design.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -33,7 +34,7 @@
       <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span class="brand-word">Dev<b>Identity</b><span class="brand-dot">.</span></span></a>
       <div class="header-actions">
         <nav class="site-nav" aria-label="Account navigation">
-          <a class="btn btn-ghost nav-ex" href="#example">Example</a>
+          <a class="btn btn-ghost nav-ex" href="#example">Examples</a>
           <a class="btn" href="/app" data-theme-link>Sign in</a>
           <a class="btn btn-primary nav-cta" href="/app#register" data-theme-link>Create your profile</a>
         </nav>
@@ -49,7 +50,7 @@
         <p class="lead">Build a clean profile with your skills, projects and contacts. Put the link on your CV, LinkedIn or GitHub.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="/app#register" data-theme-link>Create your profile</a>
-          <a class="btn btn-lg" href="#example">See an example</a>
+          <a class="btn btn-lg" href="#example" data-open-example>See an example</a>
         </div>
         <p class="fine">Free to start. Works great on mobile.</p>
       </div>
@@ -58,13 +59,33 @@
         <div class="card-content">
           <header class="identity">
             <div class="avatar" aria-label="Initials BM">BM</div>
+            <div class="availability"><span class="status-dot"></span> Available for opportunities</div>
             <div class="identity-details">
-              <div class="availability"><span class="status-dot"></span> Available for opportunities</div>
               <h2 class="name" id="profile-name">Brian Baraka Muendo</h2>
               <p class="role">Software Engineer</p>
               <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Nairobi, Kenya</p>
             </div>
           </header>
+          <ul class="example-skills" aria-label="Example skills">
+            <li>Full-Stack</li><li>REST APIs</li><li>Databases</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+    <section class="features" aria-label="Why DevIdentity">
+      <div class="feature"><h3>Build in minutes</h3><p>Fill in name, title, bio and skills. No design work needed.</p></div>
+      <div class="feature"><h3>One link to share</h3><p>A fast public page that looks sharp on any phone.</p></div>
+      <div class="feature"><h3>You stay in control</h3><p>Publish or hide your page, and choose whether your email shows.</p></div>
+    </section>
+    <section class="cta-band" aria-label="Get started">
+      <h2>Ready to be found?</h2>
+      <a class="btn btn-mint btn-lg" href="/app#register" data-theme-link>Create your profile</a>
+    </section>
+    <footer class="site-footer">DevIdentity. Built in Nairobi.</footer>
+  </main>
+  <dialog id="example-details" class="linkedin-dialog" aria-labelledby="example-title">
+    <div class="dialog-header"><h2 id="example-title">Example profile</h2><button class="dialog-close" type="button" aria-label="Close example">×</button></div>
+    <div class="dialog-content">
           <section class="profile-section" aria-labelledby="about-heading">
             <h2 id="about-heading">About</h2>
             <p class="intro">Software Engineer focused on building practical digital products, developing reliable web applications and solving real-world problems through technology. Interested in full-stack development, backend engineering, application architecture and secure software systems.</p>
@@ -86,20 +107,8 @@
             </div>
             <p class="feedback" role="status" aria-live="polite"></p>
           </section>
-        </div>
-      </article>
-    </section>
-    <section class="features" aria-label="Why DevIdentity">
-      <div class="feature"><h3>Build in minutes</h3><p>Fill in name, title, bio and skills. No design work needed.</p></div>
-      <div class="feature"><h3>One link to share</h3><p>A fast public page that looks sharp on any phone.</p></div>
-      <div class="feature"><h3>You stay in control</h3><p>Publish or hide your page, and choose whether your email shows.</p></div>
-    </section>
-    <section class="cta-band" aria-label="Get started">
-      <h2>Ready to be found?</h2>
-      <a class="btn btn-mint btn-lg" href="/app#register" data-theme-link>Create your profile</a>
-    </section>
-    <footer class="site-footer">DevIdentity <span aria-hidden="true">·</span> © <span id="year">2026</span> Brian Baraka Muendo</footer>
-  </main>
+    </div>
+  </dialog>
   <dialog id="linkedin-profile" class="linkedin-dialog" aria-labelledby="linkedin-title">
     <div class="dialog-header">
       <span class="linkedin-mark" aria-hidden="true">in</span>

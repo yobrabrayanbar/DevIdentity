@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/responsive.css">
   <link rel="stylesheet" href="/css/accounts.css">
+  <link rel="stylesheet" href="/css/design.css">
   <script type="module" src="/js/accounts.js"></script>
 </head>
 <body>
@@ -20,6 +21,8 @@
       <a class="brand" href="https://yobrabrayanbar.github.io/DevIdentity/" data-theme-link><img class="brand-mark" src="/css/brand.svg" alt="" width="36" height="36"><span class="brand-word">Dev<b>Identity</b><span class="brand-dot">.</span></span></a>
       <div class="header-actions">
         <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>Theme</button>
+        <span id="account-initials" class="account-initials" hidden></span>
+        <button class="btn" type="button" id="logout" hidden>Sign out</button>
       </div>
     </div>
   </header>
@@ -45,6 +48,7 @@
           <label class="check"><input type="checkbox" data-password-toggle> Show passwords</label>
           <button class="copy-button" type="submit">Create account</button>
         </form>
+        <p class="auth-foot"><span id="auth-foot-label">New here?</span> <button type="button" id="auth-foot-action">Create an account</button></p>
       </div>
       <aside class="auth-aside" aria-hidden="true">
         <img src="/css/brand.svg" alt="" width="72" height="72">
@@ -67,6 +71,7 @@
               <span class="chip"><span class="dot"></span><span id="publication"></span></span>
               <button class="btn" type="button" id="copy-link">Copy link</button>
               <button class="btn btn-primary" type="button" id="publish-profile"></button>
+              <a id="public-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer" hidden>View public page</a>
             </div>
           </div>
           <div class="panel link-bar">
@@ -76,9 +81,9 @@
           <div class="panel">
             <div class="row-between"><strong>Profile completion</strong><strong id="completion"></strong></div>
             <div class="progress" aria-hidden="true"><span id="completion-bar"></span></div>
-            <p class="hint">Add your title, biography, location and skills to reach 100%.</p>
+            <p class="hint">Add your title, biography, location, skills and technologies to reach 100%.</p>
           </div>
-          <div class="action-row"><button class="btn" type="button" id="logout">Sign out</button></div>
+
         </section>
         <section id="editor-view" hidden>
           <div class="workspace-card">
