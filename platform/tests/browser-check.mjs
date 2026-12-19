@@ -116,7 +116,7 @@ try {
     await waitFor("!!document.querySelector('#dashboard-view:not([hidden])')");
     await evaluate("document.querySelector('#publish-profile').click()");
     await waitFor("document.querySelector('#publication').textContent === 'Published'");
-    assert.ok((await evaluate("document.querySelector('#share-url').textContent")).endsWith("/u/" + name));
+    assert.ok((await evaluate("document.querySelector('#share-url').textContent")).endsWith("/DevIdentity/?user=" + name));
     await evaluate("document.querySelector('#publish-profile').click()");
     await waitFor("document.querySelector('#publication').textContent === 'Draft'");
     await evaluate("document.querySelector('#logout').click()");
