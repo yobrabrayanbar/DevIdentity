@@ -1,0 +1,143 @@
+/* Layout and proportions from the DevIdentity redesign proposal. */
+:root { --background: #edf2f0; --surface: #fbfcfb; --surface-muted: #edf2f0; --border: #cfdfdb; --text: #102c30; --secondary: #496169; --button: #08776e; --accent-soft: #dcefeb; }
+:root[data-theme="dark"] { --background: #0a1a1e; --surface: #112529; --surface-muted: #173037; --border: #2a474d; --text: #edf6f4; --secondary: #a9c3bf; --button: #6fdbcb; --accent-soft: #17403c; }
+body { min-height: 100vh; }
+.site-header { background: transparent; border: 0; }
+.header-inner { max-width: 1600px; padding: 1.5rem var(--gutter); flex-wrap: nowrap; }
+:root { --gutter: clamp(1.25rem, 3.75vw, 4rem); }
+.brand { font-size: clamp(1.35rem, 1.65vw, 1.65rem); gap: .65rem; white-space: nowrap; }
+.brand-mark { width: 44px; height: 44px; }
+.header-actions, .site-nav { gap: .75rem; }
+.header-actions .theme-toggle[aria-label] { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 12px; background: var(--surface); }
+.theme-icon { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.site-nav .btn { min-height: 52px; padding-inline: clamp(1rem, 1.65vw, 1.6rem); border-radius: 15px; font-size: 1rem; }
+.site-nav .btn-ghost { padding-inline: .65rem; }
+.page { max-width: 1600px; margin-inline: auto; padding: 0 var(--gutter) 2rem; }
+.hero { max-width: none; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(2.5rem, 8.6vw, 8.5rem); padding: clamp(2.5rem, 5.3vw, 5.25rem) 0 clamp(3rem, 5.6vw, 5.5rem); align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 4.65vw, 4.6rem); line-height: 1.07; letter-spacing: -.052em; margin-top: 1.25rem; }
+.hero .chip { font-size: clamp(.8rem, 1.05vw, 1rem); padding: .3rem .9rem; }
+.lead { font-size: clamp(1.05rem, 1.55vw, 1.5rem); line-height: 1.5; max-width: 39rem; }
+.hero-cta { margin-top: 2.1rem; gap: .85rem; }
+.hero-cta .btn, .cta-band .btn { min-height: 62px; padding-inline: clamp(1.25rem, 2.2vw, 2.1rem); border-radius: 15px; font-size: clamp(.95rem, 1.2vw, 1.15rem); }
+.fine { margin-top: 1rem; font-size: 1rem; }
+.profile-card { border-radius: 24px; }
+.card-banner { background: linear-gradient(115deg,#102f32,#102a2d); height: 140px; padding: 1.35rem 3.5rem; }
+.card-banner::after { right: -15px; top: -100px; width: 290px; height: 300px; transform: rotate(-20deg); border: 1px solid rgb(111 219 203 / 25%); border-radius: 30px; background: repeating-linear-gradient(90deg, transparent 0 21px, rgb(111 219 203 / 20%) 22px 23px); }
+.banner-label { font-size: .8rem; letter-spacing: .15em; }
+.banner-label::before { display: none; }
+.card-content { padding: 0 clamp(1.5rem, 3.75vw, 3.5rem) clamp(1.75rem, 3.75vw, 3.5rem); }
+.identity { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; row-gap: 1.75rem; align-items: end; }
+.avatar { width: 140px; height: 140px; margin-top: -70px; border: 4px solid var(--surface); border-radius: 30px; font-size: 2.75rem; }
+.identity .availability { justify-self: start; margin-bottom: .3rem; }
+.identity-details, .identity > div:not(.avatar):not(.availability) { grid-column: 1 / -1; }
+.name { font-size: clamp(2rem, 3.5vw, 3.5rem); margin: 0 0 .5rem; }
+.role { font-size: clamp(1.05rem, 1.55vw, 1.5rem); }
+.location { font-size: clamp(.95rem, 1.3vw, 1.2rem); margin-top: .25rem; }
+.profile-section { border: 0; margin-top: 2.4rem; padding-top: 0; }
+.profile-section h2 { font-size: clamp(1.15rem, 1.6vw, 1.5rem); margin-bottom: .75rem; }
+.intro { font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.55; }
+.skills { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.skills li { flex-direction: row; align-items: center; padding: .9rem; }
+.hero .card-banner { height: clamp(90px, 7.5vw, 115px); padding: 1.25rem clamp(1.5rem, 2.2vw, 2.1rem); }
+.hero .card-content { padding: 0 clamp(1.5rem, 2.2vw, 2.1rem) clamp(1.5rem, 2.2vw, 2.1rem); }
+.hero .identity { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; }
+.hero .avatar { width: clamp(88px, 7.5vw, 114px); height: clamp(88px, 7.5vw, 114px); margin-top: clamp(-57px, -3.75vw, -44px); border-radius: 28px; font-size: clamp(1.9rem, 2.3vw, 2.3rem); }
+.hero .availability { margin-top: .35rem; margin-bottom: .3rem; }
+.hero .name { font-size: clamp(1.7rem, 2.35vw, 2.3rem); margin: 0 0 .35rem; }
+.hero .role, .hero .location { font-size: clamp(1rem, 1.3vw, 1.25rem); }
+.example-skills { display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
+.example-skills li { border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); padding: .3rem .85rem; font-weight: 600; font-size: .95rem; }
+.features { max-width: none; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; gap: clamp(1rem, 1.6vw, 1.6rem); }
+.feature { padding: clamp(1.4rem, 2.25vw, 2.25rem); border-radius: 24px; }
+.feature h3 { font-size: clamp(1.25rem, 1.7vw, 1.65rem); margin-bottom: .75rem; }
+.feature p { font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.5; }
+.cta-band { max-width: none; margin: clamp(2rem, 4.3vw, 4.2rem) 0 0; padding: clamp(1.75rem, 3.75vw, 3.6rem); border: 0; border-radius: 28px; }
+.cta-band h2 { font-size: clamp(1.7rem, 2.65vw, 2.6rem); }
+.site-footer { padding: clamp(1.75rem, 3.5vw, 3.5rem) 0 1rem; font-size: 1rem; }
+.page:has(> .profile-card) { padding-top: clamp(1.5rem, 2vw, 2rem); }
+.page > .profile-card { max-width: 976px; }
+
+/* Full-height sign-in layout */
+body:has(#auth-view:not([hidden])) .site-header { position: absolute; top: 0; left: 0; width: 50%; z-index: 2; background: transparent; }
+body:has(#auth-view:not([hidden])) .header-inner { padding: clamp(1.5rem, 3.2vw, 3rem) clamp(1.5rem, 5vw, 5rem); }
+.account-page:has(#auth-view:not([hidden])) { max-width: none; padding: 0; }
+.auth-split { max-width: none; min-height: 100vh; grid-template-columns: 1fr 1fr; border: 0; border-radius: 0; box-shadow: none; }
+.auth-main { background: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 9rem clamp(1.5rem, 5vw, 5rem) 3rem; }
+.auth-main form, .auth-foot { width: min(100%, 470px); }
+.auth-main form { gap: 1rem; margin-top: 0; }
+.auth-main form h1 { font-size: clamp(2rem, 2.8vw, 2.8rem); }
+.auth-main form .intro { margin: 0 0 .75rem; }
+.auth-main input:not([type=checkbox]) { min-height: 52px; background: var(--surface-muted); }
+.auth-main .copy-button { min-height: 56px; width: 100%; border-radius: 14px; }
+.auth-aside { display: flex; padding: clamp(2rem, 5vw, 5rem); gap: 1.75rem; }
+.auth-aside h2 { max-width: 570px; font-size: clamp(2.2rem, 3.15vw, 3.2rem); letter-spacing: -.045em; }
+.auth-aside img { width: 86px; height: 86px; }
+.view-switch { margin-bottom: 2.25rem; }
+.auth-foot { margin-top: 2.5rem; color: var(--secondary); }
+.auth-foot button { border: 0; padding: 0; background: none; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+body:has(#auth-view:not([hidden])) #notice:not(:empty) { position: relative; z-index: 3; margin: 0; }
+
+/* Workspace */
+.account-initials { border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); font-size: .8rem; font-weight: 700; padding: .45rem .7rem; }
+.account-page:not(:has(#auth-view:not([hidden]))) { padding-top: 1.5rem; }
+.workspace-shell { grid-template-columns: 200px minmax(0,1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+.side-nav { flex-direction: column; overflow: visible; position: sticky; top: 1rem; }
+.workspace-main { min-width: 0; }
+.dash { gap: 1.25rem; }
+.panel { border-radius: 20px; }
+.link-bar { padding: .9rem 1.25rem; }
+#editor-view { margin-top: 1.25rem; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); }
+#editor-view .workspace-card { padding: clamp(1.2rem, 2vw, 2rem); box-shadow: none; }
+#editor-view .workspace-card h1 { font-size: 1.4rem; }
+#editor-view .field-grid { grid-template-columns: 1fr; }
+#editor-view .workspace-card form { gap: .85rem; }
+.live-col .identity { column-gap: .8rem; row-gap: .75rem; }
+.live-col .identity .availability { grid-column: 1 / -1; }
+.live-col .card-content { padding: 0 1.5rem 1.5rem; }
+.live-col .card-banner { height: 85px; }
+.live-col .name { font-size: clamp(1.35rem, 2vw, 2rem); }
+.live-col .profile-section { margin-top: 1.25rem; }
+.live-col .skills { display: flex; flex-wrap: wrap; gap: .4rem; }
+.live-col .skills li { border-radius: 99px; padding: .3rem .7rem; background: var(--accent-soft); border: 0; color: var(--accent-ink); }
+.live-col .skills li::before { display: none; }
+
+@media (max-width: 900px) {
+  .workspace-shell { grid-template-columns: 1fr; }
+  .side-nav { position: static; flex-direction: row; overflow-x: auto; }
+  #editor-view { grid-template-columns: 1fr 1fr; }
+  .hero { gap: 2rem; }
+}
+@media (max-width: 720px) {
+  .header-inner { padding-block: 1rem; gap: .6rem; }
+  .brand-mark { width: 36px; height: 36px; }
+  .header-actions, .site-nav { gap: .4rem; }
+  .site-nav .btn { min-height: 40px; padding-inline: .7rem; font-size: .85rem; border-radius: 10px; }
+  .nav-ex, .nav-cta { display: none; }
+  .header-actions .theme-toggle[aria-label] { width: 40px; height: 40px; min-height: 40px; }
+  .hero { grid-template-columns: 1fr; padding: 2rem 0; gap: 2rem; }
+  .hero h1 { font-size: clamp(2.35rem, 9vw, 3.7rem); }
+  .hero-cta .btn, .cta-band .btn { min-height: 48px; }
+  .features { grid-template-columns: 1fr; }
+  .cta-band { border-radius: 20px; }
+  .card-banner { height: 100px; padding: 1rem 1.5rem; }
+  .avatar { width: 90px; height: 90px; margin-top: -45px; border-radius: 22px; font-size: 2rem; }
+  .identity { gap: .75rem; }
+  .identity .availability { font-size: .7rem; }
+  .skills { grid-template-columns: 1fr; }
+  body:has(#auth-view:not([hidden])) .site-header { width: 100%; }
+  body:has(#auth-view:not([hidden])) .header-inner { padding: 1rem var(--gutter); }
+  .auth-split { grid-template-columns: 1fr; }
+  .auth-main { padding: 6rem var(--gutter) 2rem; }
+  .auth-aside { display: none; }
+  #editor-view { grid-template-columns: 1fr; }
+  .live-col { position: static; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 1.15rem; gap: .35rem; }
+  .brand-mark { width: 32px; height: 32px; }
+}
+.live-col .profile-section:not(:has(.skills)) { display: none; }
+.live-col .profile-section:has(.skills) { margin-top: 1rem; }
+.live-col .profile-section:has(.skills) h2 { display: none; }
+.live-col .identity .availability { margin: .2rem 0; }
+.live-col .skills li:nth-child(n+4) { display: none; }
