@@ -298,6 +298,12 @@ address { font-style: normal; min-width: 0; }
 
 </style>
   
+<style>
+.header-inner { flex-wrap: wrap; }
+.site-nav { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
+.site-nav a { text-decoration: none; }
+</style>
+<script defer src="profile-view.js"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -314,6 +320,10 @@ address { font-style: normal; min-width: 0; }
   <header class="site-header">
     <div class="header-inner">
       <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#code"/></svg></span><span>DevIdentity<span class="brand-dot">.</span></span></div>
+      <nav class="site-nav" aria-label="Account navigation">
+        <a class="theme-toggle" href="https://devidentity-platform.onrender.com/app">Login</a>
+        <a class="theme-toggle" href="https://devidentity-platform.onrender.com/app#credentials">Credentials</a>
+      </nav>
       <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
         <svg class="icon theme-sun"><use href="#sun"/></svg>
         <svg class="icon theme-moon"><use href="#moon"/></svg>
